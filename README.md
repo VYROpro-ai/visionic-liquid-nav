@@ -18,3 +18,5 @@ upper-left sheen, no ring, no stroke, no shadow) and hover spawns 6 tiny
 glossy droplets (7–12px) that grow out of the pill's top edge and orbit +
 wobble around the cursor, then sink back into the pill. Click: the pill
 itself drains, stretches and springs to the clicked item with jelly wobble.
+
+Revision 4 (2026-11-30, Gemini Neon): liquid is now a reservoir — mercury stretches out of the selected pill toward the mouse from any side (neck + bulbous tip), only 3 micro-beads at peak stretch that retract straight back in, nothing drops down, slower heavy physics with jelly bounce. No SVG goo filter, no stroke, no pixelation.
