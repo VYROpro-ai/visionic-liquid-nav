@@ -599,20 +599,11 @@
       pointer-events: none;
     }
     
-    /* High-resolution vector SVG liquid metaball stage */
-    .liquid-svg {
-      position: absolute;
-      top: calc(-1 * var(--svg-pad-y));
-      left: calc(-1 * var(--svg-pad-x));
-      width: calc(100% + (2 * var(--svg-pad-x)));
-      height: calc(100% + (2 * var(--svg-pad-y)));
-      z-index: 1;
-      pointer-events: none;
-      overflow: visible;
-    }
-    
-    /* Crisp resting glossy black pill overlay (Reference image 2 — NO drop shadow) */
-    .liquid-pill-rest {
+    /* Liquid pill — the liquid IS the pill (one continuous surface).
+       Pure CSS gradients only: vector-smooth, perfectly anti-aliased edges at
+       any DPI, no SVG goo-filter threshold, no stroke, no outline, no ring,
+       no outer drop shadow. Deep jet black like the reference button. */
+    .liquid-pill {
       position: absolute;
       top: 4px;
       left: 0;
@@ -621,80 +612,88 @@
       border-radius: var(--radius-pill);
       z-index: 2;
       pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.14s ease;
+      will-change: transform, width;
       overflow: hidden;
-    
+      border: none;
+      outline: none;
       background:
+        /* small upper-left sheen only — the rest stays deep black */
         radial-gradient(
-          108% 70% at 50% 18%,
-          rgba(104, 107, 118, 0.54) 0%,
-          rgba(34, 35, 41, 0.42) 44%,
-          rgba(6, 6, 8, 0) 76%
+          46% 58% at 24% 12%,
+          rgba(255, 255, 255, 0.34) 0%,
+          rgba(255, 255, 255, 0.08) 46%,
+          rgba(255, 255, 255, 0) 72%
         ),
         linear-gradient(
           180deg,
-          #1b1c20 0%,
-          #09090b 32%,
-          #040405 72%,
-          #131317 100%
+          #101013 0%,
+          #050506 34%,
+          #000000 68%,
+          #0a0a0d 100%
         );
-    
-      /* Strictly INSET highlights only — zero outer drop shadow */
+      /* TOP rim light only — a thin bright line hugging the very top edge,
+         plus a faint bottom reflection. No full ring, no side stroke. */
       box-shadow:
-        inset 0 1.25px 0.75px rgba(255, 255, 255, 0.95),
-        inset 1.5px 1.25px 1.5px rgba(255, 255, 255, 0.62),
-        inset -1px 1px 1.5px rgba(255, 255, 255, 0.36),
-        inset 0 3px 6px rgba(255, 255, 255, 0.25),
-        inset 0 -1.5px 3px rgba(255, 255, 255, 0.22),
-        inset 0 0 0 1px rgba(255, 255, 255, 0.16),
-        inset 0 -10px 14px -4px rgba(0, 0, 0, 0.95);
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.85),
+        inset 0 3px 5px rgba(255, 255, 255, 0.16),
+        inset 0 -2px 3px rgba(255, 255, 255, 0.12);
     }
-    
-    .liquid-pill-rest.is-settled {
-      opacity: 1;
-    }
-    
-    .liquid-pill-rest::before {
+
+    /* Bright top-rim gloss sweeping along the upper edge, curving round the ends */
+    .liquid-pill::before {
       content: "";
       position: absolute;
-      inset: 2px 5px auto 5px;
-      height: 44%;
-      border-radius: var(--radius-pill);
+      inset: 0;
+      border-radius: inherit;
       background:
         radial-gradient(
-          34% 75% at 14% 26%,
-          rgba(255, 255, 255, 0.88) 0%,
-          rgba(255, 255, 255, 0.24) 48%,
+          30% 90% at 16% 0%,
+          rgba(255, 255, 255, 0.85) 0%,
+          rgba(255, 255, 255, 0.2) 55%,
           rgba(255, 255, 255, 0) 100%
         ),
         linear-gradient(
           180deg,
-          rgba(255, 255, 255, 0.28) 0%,
-          rgba(255, 255, 255, 0.06) 62%,
-          rgba(255, 255, 255, 0) 100%
+          rgba(255, 255, 255, 0.22) 0%,
+          rgba(255, 255, 255, 0.05) 34%,
+          rgba(255, 255, 255, 0) 60%
         );
       pointer-events: none;
     }
-    
-    .liquid-pill-rest::after {
-      content: "";
+
+    /* Tiny hover droplets — 6 small glossy black beads. Same deep-black
+       gradient as the pill so they read as one liquid. No border, no stroke. */
+    .liquid-drops {
       position: absolute;
-      left: 14%;
-      right: 14%;
-      bottom: 2px;
-      height: 4px;
-      border-radius: var(--radius-pill);
-      background: linear-gradient(
-        90deg,
-        rgba(255, 255, 255, 0) 0%,
-        rgba(255, 255, 255, 0.28) 50%,
-        rgba(255, 255, 255, 0) 100%
-      );
-      filter: blur(0.5px);
+      inset: -40px -28px;
+      z-index: 2;
       pointer-events: none;
     }
-    
+
+    .liquid-drop {
+      position: absolute;
+      top: 0;
+      left: 0;
+      border-radius: 50%;
+      border: none;
+      outline: none;
+      pointer-events: none;
+      opacity: 0;
+      will-change: transform, opacity;
+      background:
+        radial-gradient(
+          42% 42% at 30% 26%,
+          rgba(255, 255, 255, 0.75) 0%,
+          rgba(255, 255, 255, 0.12) 52%,
+          rgba(255, 255, 255, 0) 78%
+        ),
+        radial-gradient(
+          120% 120% at 50% 50%,
+          #0b0b0e 0%,
+          #000000 70%
+        );
+    }
+
     /* Nav items above liquid layers */
     .nav-item {
       position: relative;
@@ -907,7 +906,7 @@
         font-size: 10.5px;
       }
     
-      .liquid-pill-rest {
+      .liquid-pill {
         top: 3px;
         height: calc(100% - 6px);
       }
@@ -952,11 +951,11 @@
        ========================================================================== */
     
     @media (prefers-reduced-motion: reduce) {
-      .liquid-svg {
+      .liquid-drops {
         display: none;
       }
     
-      .liquid-pill-rest {
+      .liquid-pill {
         opacity: 1 !important;
         transition: transform 0.2s ease, width 0.2s ease;
       }

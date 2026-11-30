@@ -407,113 +407,19 @@
         <nav class="bottom-nav-wrap" aria-label="Bottom navigation">
           <div class="bottom-capsule" id="bottomCapsule">
             <div class="nav-track" id="navTrack" role="tablist" aria-label="Main sections">
-              <!-- High-resolution vector SVG liquid metaball + glossy specular stage -->
-              <svg
-                class="liquid-svg"
-                id="liquidSvg"
-                shape-rendering="geometricPrecision"
-                aria-hidden="true"
-              >
-                <defs>
-                  <filter
-                    id="liquidGoo"
-                    x="-12%"
-                    y="-30%"
-                    width="124%"
-                    height="160%"
-                    filterUnits="objectBoundingBox"
-                    color-interpolation-filters="sRGB"
-                  >
-                    <!-- 1. Smooth alpha fusion for metaballs -->
-                    <feGaussianBlur in="SourceAlpha" stdDeviation="6.2" result="blurAlpha" />
-                    <!-- 2. High-contrast anti-aliased edge threshold (crisp at Retina DPR) -->
-                    <feColorMatrix
-                      in="blurAlpha"
-                      type="matrix"
-                      values="1 0 0 0 0
-                              0 1 0 0 0
-                              0 0 1 0 0
-                              0 0 0 30 -12.5"
-                      result="crispAlpha"
-                    />
-    
-                    <!-- 3. Deep jet-black glossy liquid base -->
-                    <feFlood flood-color="#060608" result="liquidBaseColor" />
-                    <feComposite in="liquidBaseColor" in2="crispAlpha" operator="in" result="liquidBase" />
-    
-                    <!-- 4. Smooth dome heightfield for 3D specular gloss -->
-                    <feGaussianBlur in="crispAlpha" stdDeviation="3.4" result="domeHeight" />
-    
-                    <!-- 5. Upper-left bright liquid specular highlight -->
-                    <feSpecularLighting
-                      in="domeHeight"
-                      surfaceScale="5.2"
-                      specularConstant="1.15"
-                      specularExponent="36"
-                      lighting-color="#ffffff"
-                      result="specKey"
-                    >
-                      <fePointLight id="liquidKeyLight" x="320" y="-42" z="125" />
-                    </feSpecularLighting>
-                    <feComposite in="specKey" in2="crispAlpha" operator="in" result="specKeyClipped" />
-    
-                    <!-- 6. Soft charcoal-to-silver upper sheen across full liquid form -->
-                    <feSpecularLighting
-                      in="domeHeight"
-                      surfaceScale="3.2"
-                      specularConstant="0.52"
-                      specularExponent="14"
-                      lighting-color="#dfe3ec"
-                      result="specSheen"
-                    >
-                      <feDistantLight azimuth="255" elevation="50" />
-                    </feSpecularLighting>
-                    <feComposite in="specSheen" in2="crispAlpha" operator="in" result="specSheenClipped" />
-    
-                    <!-- 7. Razor-sharp white top rim highlight curving around rounded ends -->
-                    <feOffset in="crispAlpha" dx="0" dy="1.35" result="alphaDown" />
-                    <feComposite in="crispAlpha" in2="alphaDown" operator="out" result="topRimMask" />
-                    <feFlood flood-color="#ffffff" flood-opacity="0.9" result="topRimColor" />
-                    <feComposite in="topRimColor" in2="topRimMask" operator="in" result="topRim" />
-    
-                    <!-- 8. Fine pale inner bottom rim reflection -->
-                    <feOffset in="crispAlpha" dx="0" dy="-1.1" result="alphaUp" />
-                    <feComposite in="crispAlpha" in2="alphaUp" operator="out" result="botRimMask" />
-                    <feFlood flood-color="#ffffff" flood-opacity="0.24" result="botRimColor" />
-                    <feComposite in="botRimColor" in2="botRimMask" operator="in" result="botRim" />
-    
-                    <!-- 9. Composite glossy liquid layers (NO drop shadow) -->
-                    <feMerge>
-                      <feMergeNode in="liquidBase" />
-                      <feMergeNode in="specSheenClipped" />
-                      <feMergeNode in="specKeyClipped" />
-                      <feMergeNode in="botRim" />
-                      <feMergeNode in="topRim" />
-                    </feMerge>
-                  </filter>
-                </defs>
-    
-                <g id="liquidLayer" filter="url(#liquidGoo)">
-                  <!-- Resting / arriving pill body -->
-                  <rect id="pillMain" x="0" y="0" width="0" height="0" rx="27" ry="27" fill="#000" />
-                  <!-- Source pill remnant that visibly drains on click -->
-                  <rect id="pillSource" x="0" y="0" width="0" height="0" rx="27" ry="27" fill="#000" />
-                  <!-- Traveling & wobbling liquid mass blobs -->
-                  <circle id="travelLead" cx="0" cy="0" r="0" fill="#000" />
-                  <circle id="travelMid" cx="0" cy="0" r="0" fill="#000" />
-                  <circle id="travelTail" cx="0" cy="0" r="0" fill="#000" />
-                  <!-- Hover liquid bridge + floating cursor cluster -->
-                  <circle id="hoverBridge" cx="0" cy="0" r="0" fill="#000" />
-                  <circle id="hoverCore" cx="0" cy="0" r="0" fill="#000" />
-                  <circle id="hoverSat0" cx="0" cy="0" r="0" fill="#000" />
-                  <circle id="hoverSat1" cx="0" cy="0" r="0" fill="#000" />
-                  <circle id="hoverSat2" cx="0" cy="0" r="0" fill="#000" />
-                </g>
-              </svg>
-    
-              <!-- Crisp resting glossy black pill overlay (Reference image 2, zero drop shadow) -->
-              <div class="liquid-pill-rest is-settled" id="liquidPillRest" aria-hidden="true"></div>
-    
+              <!-- Liquid pill (the liquid itself) + tiny hover droplets.
+                   No SVG goo filter: plain vector-smooth gradients, so edges
+                   are perfectly anti-aliased at any DPI. No stroke anywhere. -->
+              <div class="liquid-pill" id="liquidPill" aria-hidden="true"></div>
+              <div class="liquid-drops" id="liquidDrops" aria-hidden="true">
+                <span class="liquid-drop" data-drop="0"></span>
+                <span class="liquid-drop" data-drop="1"></span>
+                <span class="liquid-drop" data-drop="2"></span>
+                <span class="liquid-drop" data-drop="3"></span>
+                <span class="liquid-drop" data-drop="4"></span>
+                <span class="liquid-drop" data-drop="5"></span>
+              </div>
+
               <button
                 type="button"
                 class="nav-item"
