@@ -20,3 +20,6 @@ wobble around the cursor, then sink back into the pill. Click: the pill
 itself drains, stretches and springs to the clicked item with jelly wobble.
 
 Revision 4 (2026-11-30, Gemini Neon): liquid is now a reservoir — mercury stretches out of the selected pill toward the mouse from any side (neck + bulbous tip), only 3 micro-beads at peak stretch that retract straight back in, nothing drops down, slower heavy physics with jelly bounce. No SVG goo filter, no stroke, no pixelation.
+
+
+Revision 5 (2026-12-01, Gemini Neon): single-surface liquid mercury on a 2D canvas — one continuous SDF contour (marching squares), 3 thick pour lobes welling out of the pill toward the mouse from any side, wave lobes pour the liquid across on click, slow heavy fluent motion, highlights move with the liquid. No SVG goo filter, no stroke, no pixelation.
