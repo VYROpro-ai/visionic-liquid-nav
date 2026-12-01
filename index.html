@@ -406,19 +406,11 @@
     <nav class="bottom-nav-wrap" aria-label="Bottom navigation">
       <div class="bottom-capsule" id="bottomCapsule">
         <div class="nav-track" id="navTrack" role="tablist" aria-label="Main sections">
-          <!-- Pure-CSS Liquid Mercury Reservoir Stage (no SVG goo, no stroke, no pixelation) -->
-          <div class="liquid-stage" id="liquidStage" aria-hidden="true">
-            <!-- Connected mercury bridge stretching seamlessly out of the pill toward cursor -->
-            <div class="liquid-neck" id="liquidNeck"></div>
-            <!-- Bulbous leading mercury head riding at the tip of the stretch -->
-            <div class="liquid-tip" id="liquidTip"></div>
-            <!-- Micro droplets that only bud off at peak stretch & retract straight back in -->
-            <div class="liquid-bead" id="liquidBead0"></div>
-            <div class="liquid-bead" id="liquidBead1"></div>
-            <div class="liquid-bead" id="liquidBead2"></div>
-            <!-- Primary deep jet-black glossy reservoir pill -->
-            <div class="liquid-pill" id="liquidPill"></div>
-          </div>
+          <!-- High-DPI 2D Canvas for unified single-surface liquid mercury contour (no SVG goo, no WebGL) -->
+          <canvas class="liquid-canvas" id="liquidCanvas" aria-hidden="true"></canvas>
+
+          <!-- Reduced-motion fallback pill (hidden unless prefers-reduced-motion: reduce) -->
+          <div class="liquid-pill-fallback" id="liquidPillFallback" aria-hidden="true"></div>
 
           <button
             type="button"
